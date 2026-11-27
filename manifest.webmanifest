@@ -1,7 +1,7 @@
 {
-  "name": "The Green Escape — a Forest Picnic for Two",
-  "short_name": "Green Escape",
-  "description": "Games, conversation prompts, and picnic checklists for a forest day with a friend.",
+  "name": "A Day Out There — CJ & Val",
+  "short_name": "CJ & Val",
+  "description": "A personal forest picnic invitation with games, conversation prompts, shared promises, and little memories to save.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

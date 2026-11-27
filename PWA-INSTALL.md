@@ -1,6 +1,6 @@
-# The Green Escape PWA
+# A Day Out There — CJ & Val
 
-The app is ready to install and works offline after its first successful visit. Browsers only allow service workers and app installation from a secure website (HTTPS) or `localhost`; opening `index.html` directly as a file will not install it.
+The app opens with a personal invitation for Val and works offline after its first successful visit. Activity progress, promises, checklists, and memory notes stay in the browser’s local storage on that phone. Browsers only allow service workers and app installation from a secure website (HTTPS) or `localhost`; opening `index.html` directly as a file will not install it.
 
 ## Install on a phone
 
