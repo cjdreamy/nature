@@ -1,7 +1,7 @@
 {
   "name": "A Day Out There — CJ & Val",
   "short_name": "CJ & Val",
-  "description": "A personal forest picnic invitation with games, conversation prompts, shared promises, and little memories to save.",
+  "description": "A forest picnic invitation and a shared scrapbook for CJ and Val.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

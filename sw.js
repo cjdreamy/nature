@@ -1,5 +1,5 @@
-const CACHE_NAME = 'green-escape-v2';
-const APP_FILES = ['./index.html', './manifest.webmanifest', './icon.svg'];
+const CACHE_NAME = 'green-escape-v4';
+const APP_FILES = ['./index.html', './manifest.webmanifest', './icon.svg', './memory-board.css', './memory-board.js', './supabase-config.js', './supabase-schema.sql', './SUPABASE-SETUP.md'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
@@ -17,18 +17,18 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
 
-  if (event.request.mode === 'navigate') {
-    event.respondWith(
-      fetch(event.request)
-        .then(response => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
-          return response;
-        })
-        .catch(() => caches.match('./index.html'))
-    );
-    return;
-  }
-
-  event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request)));
+  event.respondWith(
+    fetch(event.request)
+      .then(response => {
+        if (!response.ok) return response;
+        const copy = response.clone();
+        return caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).then(() => response);
+      })
+      .catch(async () => {
+        const cached = await caches.match(event.request);
+        if (cached) return cached;
+        if (event.request.mode === 'navigate') return caches.match('./index.html');
+        return Response.error();
+      })
+  );
 });
